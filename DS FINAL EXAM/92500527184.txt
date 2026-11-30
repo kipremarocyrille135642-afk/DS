@@ -1,0 +1,327 @@
+definition 1:
+Chef Builds Stack
+
+Chef wants to implement a stack that follows the Last-In-First-Out (LIFO) principle using only two queues.
+Queues support operations such as push to back, pop or peek from front, size, and isEmpty.
+Chef needs to design a stack using only queue operations such that it behaves exactly like a normal stack.
+Class Description
+
+Chef will implement a class named StackUsingQueuesStackUsingQueues.
+
+The class supports the following operations:
+
+    push(x)push(x)
+    Pushes the element xx onto the top of the stack.
+    pop()pop()
+    Removes and returns the top element of the stack.
+    top()top()
+    Returns the top element of the stack without removing it.
+    empty()empty()
+    Returns true if the stack is empty, otherwise returns false.
+
+Constraints
+
+    1≤T≤1051≤T≤105 — number of test cases
+    For each test case: At most 100100 operations will be performed.
+    For each push operation: 1≤x≤1091≤x≤109
+    All pop()pop() and top()top() operations are guaranteed to be valid.
+
+Input Format
+
+The first line contains a single integer TT — the number of test cases.
+For each test case:
+
+    A sequence of operations is performed on the stack.
+    Each operation is one of the following:
+        push xx
+        pop
+        top
+        empty
+
+Output Format
+
+For each operation that produces a result, print the output on a new line.
+
+    For pop()pop() and top()top(), print the integer value.
+    For empty()empty(), print true if the stack is empty, otherwise print false.
+    For push(x)push(x), print None.
+
+solution
+#include<stdio.h>
+#include<queue>
+
+class StackUsingQueues {
+private:
+    queue<int> q1, q2;
+
+public:
+    void push(int x) {
+        q2.push(x);
+
+        while (!q1.empty()) {
+            q2.push(q1.front());
+            q1.pop();
+        }
+
+        swap(q1, q2);
+    }
+
+    int pop() {
+        int x = q1.front();
+        q1.pop();
+        return x;
+    }
+
+    int top() {
+        return q1.front();
+    }
+
+    bool empty() {
+        return q1.empty();
+    }
+};
+
+int main() {
+    int T;
+    cin >> T;
+
+    while (T--) {
+        StackUsingQueues st;
+        int Q;
+        cin >> Q;
+
+        while (Q--) {
+            string op;
+            cin >> op;
+
+            if (op == "push") {
+                int x;
+                cin >> x;
+                st.push(x);
+                cout << "None" << endl;
+            }
+            else if (op == "pop") {
+                cout << st.pop() << endl;
+            }
+            else if (op == "top") {
+                cout << st.top() << endl;
+            }
+            else if (op == "empty") {
+                cout << (st.empty() ? "true" : "false") << endl;
+            }
+        }
+    }
+
+    return 0;
+}
+
+definition 2:
+Chef Builds Queue Using Stacks
+
+Chef wants to implement a queue that follows the First-In-First-Out (FIFO) principle using only two stacks.
+Stacks support operations such as push, pop, peek, size, and isEmpty.
+
+Chef needs to design a queue using only stack operations such that it behaves exactly like a normal queue and each operation runs in amortized O(1)O(1) time.
+Class Description
+
+Chef will implement a class named QueueUsingStacksQueueUsingStacks. The class supports the following operations:
+
+    pushElement(x)pushElement(x)
+    Inserts the element xx at the back of the queue.
+
+    popElement()popElement()
+    Removes and returns the front element of the queue.
+
+    peekElement()peekElement()
+    Returns the front element of the queue without removing it.
+
+    isEmptyResult()isEmptyResult()
+    Returns true if the queue is empty, otherwise returns false.
+
+solution 2:
+#include <stdio.h>
+#define MAX 5
+
+int stack[MAX];
+int top = -1;
+
+void push()
+{
+    int value;
+
+    if (top == MAX - 1)
+    {
+        printf("Stack Overflow\n");
+    }
+    else
+    {
+        printf("Enter element: ");
+        scanf("%d", &value);
+
+        top++;
+        stack[top] = value;
+        printf("Element pushed successfully\n");
+    }
+}
+
+void pop()
+{
+    if (top == -1)
+    {
+        printf("Stack Underflow\n");
+    }
+    else
+    {
+        printf("Deleted element = %d\n", stack[top]);
+        top--;
+    }
+}
+
+void display()
+{
+    int i;
+
+    if (top == -1)
+    {
+        printf("Stack is empty\n");
+    }
+    else
+    {
+        printf("Stack elements are:\n");
+
+        for (i = top; i >= 0; i--)
+        {
+            printf("%d\n", stack[i]);
+        }
+    }
+}
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        printf("\n1. Push");
+        printf("\n2. Pop");
+        printf("\n3. Display");
+        printf("\n4. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                push();
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                printf("Exiting program");
+                break;
+
+            default:
+                printf("Invalid choice");
+        }
+
+    } while (choice != 4);
+    
+}
+  return 0;
+}
+    
+
+definition 3:
+Linked List - Concept
+
+Linked list is a linear data structure where each element is a separate object connected to each other and is similar to Arrays.
+Linked list image
+
+As you can see in the image, we maintain the Head pointer of the linked list and each node contains two fields:
+
+    Value (Integer)
+    Pointer to next node
+
+The last node of a linked list is called Tail. The Tail's next pointer is NULL address indicating there is no element after it.
+Primary Operations
+
+    Insertion: Inserting an element at end/beginning or in the middle at some kth position.
+    Deletion : Deleting an element from the list.
+    Display : Traversing the whole linked list and output each element.
+
+Implementation
+
+Look at the code in the IDE to see how a linked list is implemented. We use a Node class for each node of the linked list. Submit the given code you don't need to change the code.
+solution 3:
+
+#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* next;
+
+    Node(int value) {
+        data = value;
+        next = NULL;
+    }
+};
+
+class LinkedList {
+public:
+    Node* head;
+
+    LinkedList() {
+        head = NULL;
+    }
+
+    void insert(int x) {
+        Node* newNode = new Node(x);
+
+        if (head == NULL) {
+            head = newNode;
+            return;
+        }
+
+        Node* temp = head;
+
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+
+        temp->next = newNode;
+    }
+
+    void display() {
+        Node* temp = head;
+
+        while (temp != NULL) {
+            cout << temp->data << " ";
+            temp = temp->next;
+        }
+        cout << endl;
+    }
+};
+
+int main() {
+    LinkedList list;
+
+    list.insert(10);
+    list.insert(20);
+    list.insert(30);
+
+    list.display();
+
+    return 0;
+}
+
+
